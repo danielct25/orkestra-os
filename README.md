@@ -29,3 +29,8 @@ v3.3 — versão vigente deste repositório.
 ---
 
 Orkestra OS • AI Governance & FinOps at Scale | eklesy.co
+
+## Veja também
+
+- [Orkestra Bot Architecture v1.1](https://github.com/danielct25/orkestra-bot-architecture)
+- [Kit PM de IA](https://github.com/danielct25/kit-pm-ia) — templates para Product Managers de IA
