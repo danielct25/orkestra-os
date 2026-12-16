@@ -8,6 +8,8 @@ Daniel Candido | Sr. Product Manager | AI Strategy
 
 Atualização a partir da documentação completa (Google Doc) revisada em 16/dez/2026.
 
+Igualação Drive ↔ Git (16/dez/2026): esta documentação passa a ser a versão canônica única — completa, mesclada e limpa, sem referências internas — publicada com o mesmo conteúdo no GitHub, no Google Doc e no espelho Markdown do Drive.
+
 **O que foi atualizado:**
 
 - Novo perfil abstrato de capacidade `security-adversarial` em `orkestra.gateway.yaml`, ao lado de `fast-light`, `balanced-workhorse`, `deep-reasoning` e `deep-reasoning-xhigh`, com `reasoning_effort: high | xhigh`, acesso restrito via `allowed_only_for` e fallback determinístico para `deep-reasoning` (Doc 4, §4.13).

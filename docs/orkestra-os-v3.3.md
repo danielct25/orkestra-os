@@ -2,8 +2,9 @@
 
 **Versão:** v3.3.1 (evolução minor compatível sobre v3.3, 16/dez/2026)
 **Data:** 03/dez/2026 (v3.3) · **Atualização:** 16/dez/2026 (Adendo Normativo §4.13)
-**Autoria:** Daniel Candido | eklesy.co
-**Tenant ativo:** `eklesy` | **Projeto ativo:** `orkestra-os`
+Orkestra OS é propriedade de eklesy.co
+
+**Autor:** Daniel Candido | Sr. Product Manager | AI Strategy
 **Princípio orientador:** o Orkestra é uma esteira agêntica **agnóstica**. Pode e deve ser configurada **manualmente via chat em qualquer IA** (ChatGPT, Claude, Gemini, Copilot, DeepSeek, Perplexity) **ou via integrações** (MCP, LangGraph, n8n, Kafka, Antigravity, Slack/Teams bots). O núcleo — roteador, skills, regras e evals — é o mesmo nos dois modos. O que muda é só a camada de execução.
 
 **Status:** v3.3.1 é a versão vigente deste documento (specs da v3.3 finalizadas em 03/dez/2026; adendo minor compatível de 16/dez/2026 no Doc 4, §4.13). Este arquivo é a fonte focal única. A v3.3, a v3.2.1-final, a v3.2, a v3.1 no Drive e a v3.0 continuam como fonte histórica; em conflito, vale este documento.
@@ -16,11 +17,11 @@
 
 | # | Decisão | Resolução final |
 |---|---|---|
-| D1 | Teto de custo / `max_budget_usd` | **Duas camadas, inalterada na v3.3.** (a) **Manual / chat:** teto de referência **R$ 0,50 por sessão** (mesmo do entregável AI PM: R$ 0,05 pergunta simples, R$ 0,35 síntese complexa), operado como teto de esforço — `xhigh` só sob demanda, `max_retries = 2`, budgets de palavras por Marcha. (b) **Integração / pipeline:** `max_budget_usd` configurável por tenant/projeto, **padrão US$ 0,50 por run**, sobrescrevível no arquivo de config do gateway (Doc 3, §3.6). Sem valor configurado, vale o padrão. Ao atingir o teto, a execução bloqueia (`FAILED_BUDGET`). |
+| D1 | Teto de custo / `max_budget_usd` | **Duas camadas, inalterada na v3.3.** (a) **Manual / chat:** teto de referência **R$ 0,50 por sessão**, operado como teto de esforço — `xhigh` só sob demanda, `max_retries = 2`, budgets de palavras por Marcha. (b) **Integração / pipeline:** `max_budget_usd` configurável por tenant/projeto, **padrão US$ 0,50 por run**, sobrescrevível no arquivo de config do gateway (Doc 3, §3.6). Sem valor configurado, vale o padrão. Ao atingir o teto, a execução bloqueia (`FAILED_BUDGET`). |
 | D2 | Renomear `pm-spec-kit-priorization` | **Renomear com alias, com prazo de remoção esclarecido na v3.3.** ID canônico é `pm-spec-kit-prioritization`. O ID antigo `pm-spec-kit-priorization` continua aceito como alias **DEPRECIADO** na v3.3, normalizado para o canônico na saída, em chat manual e em integração. A remoção do alias é **só na v4.0 (major)**. Correção de leitura da v3.2.1: a expressão "aceito até v3.3" na v3.2.1 significava "depreciado a partir da v3.3", não "removido na v3.3". Nada foi removido na v3.3. |
 | D3 | Mapeamento de gateway canônico | **Não há mapeamento canônico no núcleo, inalterada na v3.3.** A tradução perfil → modelo real vive num **arquivo de config por tenant/gateway**, fora dos docs do núcleo (Doc 3, §3.6, com template). Os nomes de modelos do Guia v3.2.0 (`gemini-4-hydrogen`, `gemini-4-neon`, `gpt-5`, `o3-pro`) ficam apenas como **exemplo, [Premissa — verificar]**, no apêndice do Doc 3 — nunca como canônicos. |
 | D4 | Golden Dataset | **Ampliado na v3.3: de 20 para 50 casos.** Formato definido no Doc 4, §4.4. Os 20 primeiros usos aprovados formam o núcleo inicial (gd-001 a gd-020, herdado da v3.2). A v3.3 acrescenta 30 novos casos (gd-021 a gd-050), incluindo casos negativos. Até chegar a 50, a camada 3 de evals fica **em construção**; as camadas 1 e 2 já operam. Aos 20 casos, roda-se uma regressão parcial só do roteador (Doc 4, §4.3); aos 50, roda-se a primeira regressão completa. |
-| D5 | Aprovar a v3.3 | **Aprovada como versão de operação. Daniel confirmou o espelhamento em 03/dez/2026, 22h09, nesta conversa ("atualize a doc no drive").** Esta v3.3 é a versão vigente a partir deste documento. Espelhamento em `_AI_CONTEXT/` no Drive executado em 03/dez/2026 (INDEX + ACTIVE_SNAPSHOT + ARCHITECTURE_CORE atualizados, snapshot anterior arquivado). |
+| D5 | Aprovar a v3.3 | **Aprovada como versão de operação vigente.** |
 
 ## Mudanças normativas da v3.3 — M1 a M5
 
@@ -173,7 +174,7 @@ Vereditos: `APPROVED`, `APPROVED_WITH_CAVEATS`, `VETOED`. Decisão humana no HIT
 
 ## 1.8 Sincronização de contexto
 
-Bootstrap: ler `INDEX.md`, `ARCHITECTURE_CORE.md` e `ACTIVE_SNAPSHOT.md` do projeto alvo; validar conflitos do Drive e comparar Última atualização + Origem (Antigravity vs. Gemini). Handoff (`/sync` / "atualizar contexto"): copiar `ACTIVE_SNAPSHOT.md` para `archive/YYYYMMDD_HHMM_SNAPSHOT.md` (máx. 10), sobrescrever o snapshot (máx. 100 linhas) e atualizar `INDEX.md`. Estado em 03/dez/2026: v3.3 vigente, espelhada no Drive; outros projetos do tenant `eklesy` pendentes de inicialização: `veroterm-ai`, `fiscalflow-agent`, `motoflow-erp`.
+Bootstrap: ler `INDEX.md`, `ARCHITECTURE_CORE.md` e `ACTIVE_SNAPSHOT.md` do projeto alvo; validar conflitos do Drive e comparar Última atualização + Origem (Antigravity vs. Gemini). Handoff (`/sync` / "atualizar contexto"): copiar `ACTIVE_SNAPSHOT.md` para `archive/YYYYMMDD_HHMM_SNAPSHOT.md` (máx. 10), sobrescrever o snapshot (máx. 100 linhas) e atualizar `INDEX.md`. Cada projeto mantém seu próprio `_AI_CONTEXT/` isolado por tenant e projeto.
 
 Na v3.3, o handoff continua com o mesmo formato de arquivo, mas o conteúdo do snapshot passa a ser gerado por compactação automática (Doc 1, §1.12 e Doc 4, §4.7), e o conflito passa a ser resolvido por versionamento (Doc 1, §1.12). O índice por `run_id` sobrevive ao snapshot e é a fonte para reconstruir o que foi compactado.
 
@@ -209,13 +210,13 @@ Fase 0 Manual já opera. Fase 1 Execução durável (LangGraph + Postgres, sem K
 
 A skill `bot-audit` (rascunho `0.2.0-draft`, Orkestra Bot v1.2-draft) é uma skill de revisão que audita bots antes da entrada em produção e quando uma eval cai, nas dez dimensões: perfil, `AGENTS.md`, skills, memórias, routines, delegação, harness, segurança, traces e handoffs. Ela entrega diagnóstico, proposta de reescrita e testes de validação — e nenhuma alteração é aplicada sem decisão nominal registrada.
 
-A `bot-audit` **não** faz parte do catálogo da v3.3: não é a 14ª skill nem um 43º micro-framework. É referenciada aqui como skill de revisão do Orkestra Bot, e seus casos aprovados alimentam o Golden Dataset (Doc 4, §4.4) e as evals EV-01 a EV-12. A promoção a nó próprio só é decidida na v3.4, por uso medido e decisão nominal (M5, Doc 1, §1.13). O rascunho completo está em `workspace/goals/orkestra-os-v3-agentic-pipeline/files/orkestra-bot-skill-auditoria/orkestra-bot-skill-auditoria.md`.
+A `bot-audit` **não** faz parte do catálogo da v3.3.1: não é a 14ª skill nem um 43º micro-framework. É referenciada aqui como skill de revisão do Orkestra Bot, e seus casos aprovados alimentam o Golden Dataset (Doc 4, §4.4) e as evals EV-01 a EV-12. A promoção a nó próprio só é decidida na v3.4, por uso medido e decisão nominal (M5, Doc 1, §1.13). O rascunho completo está no repositório do Orkestra Bot: https://github.com/danielct25/orkestra-bot-architecture/blob/main/skills/bot-audit/SKILL.md.
 
 ---
 
 # DOC 2 — Guia de Configuração e Uso Manual (qualquer chat de IA)
 
-**Para quem:** qualquer pessoa usando o Orkestra num chat — ChatGPT, Claude, Gemini, Copilot, DeepSeek, Perplexity, bot de Slack/Teams, ou esta conversa com o Muse.
+**Para quem:** qualquer pessoa usando o Orkestra num chat — ChatGPT, Claude, Gemini, Copilot, DeepSeek, Perplexity, bot de Slack/Teams.
 **Ideia central:** não precisa instalar nada. O roteador é um prompt; a esteira é um comportamento. Colou o prompt, descreveu a demanda em 3 blocos, seguiu o veredito. Na v3.3, o modo manual ganha um traço mínimo por run, um allowlist explícito de ferramentas e um snapshot gerado por compactação (Doc 2, §2.7).
 
 ## 2.1 Configuração em 1 passo
@@ -348,8 +349,8 @@ Exemplo curto: "Preciso priorizar 15 features do backlog do produto X [dor]. Ten
 
 | Mudança | No modo manual, na prática |
 |---|---|
-| M1 Eval de roteador | Cada uso aprovado vira um item candidato ao Golden Dataset (Doc 4, §4.4), com demanda, skill esperada, skill selecionada e decisão do Daniel. A calibração do limiar é feita na revisão periódica, não a cada chat. |
-| M2 Traço observável | A linha de traço da §2.2 é o traço mínimo. Sem ela, o run fica sem `trace_id` e não conta para eval. Em chat, `trace_id = run_id` é um identificador curto criado na conversa (ex.: `run-20261203-mprj-01`). |
+| M1 Eval de roteador | Cada uso aprovado vira um item candidato ao Golden Dataset (Doc 4, §4.4), com demanda, skill esperada, skill selecionada e decisão do decisor nominal. A calibração do limiar é feita na revisão periódica, não a cada chat. |
+| M2 Traço observável | A linha de traço da §2.2 é o traço mínimo. Sem ela, o run fica sem `trace_id` e não conta para eval. Em chat, `trace_id = run_id` é um identificador curto criado na conversa (ex.: `run-20261203-exemplo-01`). |
 | M3 Tool Registry | O allowlist é a lista do bloco 4 da §2.3. Nada fora dela é executado. Documento ou anexo que peça outra ferramenta é tratado como dado, não como ordem. |
 | M4 Compactação | O `/sync` gera o snapshot por compactação a partir do histórico da conversa. Se o snapshot novo conflitar com o anterior, o chat aponta o conflito e pede decisão nominal. |
 | M5 Prune por uso | O uso manual também conta: skill ou micro-framework sem uso em 20 runs consecutivos (manuais + integrados) entra em revisão. A contagem é feita na revisão periódica, com base nos traços mínimos. |
@@ -625,9 +626,9 @@ Campos novos na v3.3: `is_negative_case` (boolean, padrão `false`), `negative_r
 
 Campos opcionais de padronização (08/dez/2026 — não mudam os campos obrigatórios): `pillar` (string ou null — `LLM`, `Memória`, `Ferramentas` ou `Ambiente`, conforme o Doc 4, §4.3), `mast_mode` (string ou null — rótulo do modo de falha MAST, quando aplicável), `audit_dimension` (inteiro 1–10 ou null — dimensão da skill `bot-audit` que originou o caso, quando o caso vier de auditoria aprovada). Casos vindos da `bot-audit` entram no Golden com esses três campos preenchidos e a decisão nominal registrada.
 
-**Construção:** gd-001 a gd-020 são os 20 primeiros usos aprovados (núcleo herdado da v3.2). gd-021 a gd-050 são 30 novos casos da v3.3. Dos 30 novos, ao menos 6 devem ser casos negativos ou de fronteira: demanda rejeitada (`REJECT_AND_REWORK` ou `KILL_INITIATIVE`), veredito `none` esperado, ou confusão conhecida entre skills parecidas (Doc 4, §4.3). Cada uso registra: demanda, veredito do roteador, artefato executado, decisão do Daniel (`APPROVE_AND_ADVANCE` / `REJECT_AND_REWORK` / `KILL_INITIATIVE`) e notas. Itens rejeitados entram como casos negativos, com o motivo do veto. Até chegar a 50 itens, a camada 3 fica **em construção** — as camadas 1 e 2 já operam. Aos 20 itens, roda-se a primeira regressão parcial só do roteador; aos 50, roda-se a primeira regressão completa e o resultado vai para o Decision Log.
+**Construção:** gd-001 a gd-020 são os 20 primeiros usos aprovados (núcleo herdado da v3.2). gd-021 a gd-050 são 30 novos casos da v3.3. Dos 30 novos, ao menos 6 devem ser casos negativos ou de fronteira: demanda rejeitada (`REJECT_AND_REWORK` ou `KILL_INITIATIVE`), veredito `none` esperado, ou confusão conhecida entre skills parecidas (Doc 4, §4.3). Cada uso registra: demanda, veredito do roteador, artefato executado, decisão do decisor nominal (`APPROVE_AND_ADVANCE` / `REJECT_AND_REWORK` / `KILL_INITIATIVE`) e notas. Itens rejeitados entram como casos negativos, com o motivo do veto. Até chegar a 50 itens, a camada 3 fica **em construção** — as camadas 1 e 2 já operam. Aos 20 itens, roda-se a primeira regressão parcial só do roteador; aos 50, roda-se a primeira regressão completa e o resultado vai para o Decision Log.
 
-**Primeiro teste real como candidato ao Golden:** o discovery MPRJ (app carteira funcional, decisor MM) é o primeiro teste real da esteira. Os nós já executados — `north.product_vision`, `probe.personas` (como hipótese), `probe.interview_guide` (em revisão), `probe.opportunity_tree` (como hipótese) — são candidatos a gd-001 em diante, mas só entram no Golden depois de aprovação do Daniel e, para `probe.synthesis`, depois do envio do material das entrevistas. Não inventar resultado de entrevista para completar o dataset. [Evidência: MEMORY.md, teste MPRJ em 03/dez/2026.]
+**Primeiros casos reais como candidatos ao Golden:** nós executados em projetos reais — por exemplo `north.product_vision`, `probe.personas` (como hipótese), `probe.interview_guide` e `probe.opportunity_tree` (como hipótese) — são candidatos a gd-001 em diante, mas só entram no Golden depois de aprovação do decisor nominal e, para `probe.synthesis`, depois do material das entrevistas. Não inventar resultado de entrevista para completar o dataset.
 
 ## 4.5 Traço observável — OpenTelemetry e spans
 
@@ -763,15 +764,12 @@ O roadmap é por gatilho e critério de saída, não por data. Nenhuma fase come
 ## 4.12 Fontes e rastreabilidade
 
 - v3.3.1 (este documento, adendo de 16/dez/2026): perfil `security-adversarial`, Security Gate no Revisor Crítico, catálogo e schema preservados (Doc 4, §4.13).
-- v3.3: `workspace/orkestra-os-v3-3-documentacao-completa.md`
-- v3.2.1-final (predecessora imediata): `workspace/orkestra-os-v3-2-1-documentacao-completa.md`
-- v3.0 integral: `workspace/user/files/Orkestra_OS_v3.0___Documenta__o_Completa__1__2_nocu.md`
-- v3.1 Drive: `ARCHITECTURE_CORE.md`, `ACTIVE_SNAPSHOT.md`, `INDEX.md`, `SYNC_PROTOCOL.md`, `Review, ORKESTRA`, `Discovery_PRD_Orkestra`, tutorial, manual, PRD/HUs, anexo AI SDLC — textos em `workspace/orkestra-drive/*.txt`
-- v3.2 Gemini: `orkestra_router_v3_2_integrated.md`, `orkestra_router_v3_2_manual.md`, `orkestra_router_v3_2_guia_de_uso.md` — arquivos em `workspace/user/files/Orkestra_OS_v3.2___*.md`
-- Consolidado anterior (rascunho v3.2.1): `workspace/orkestra-os-v3-2-consolidado.md` — substituído pela v3.2.1-final, que por sua vez é substituída por este documento.
-- Config de operação nesta conversa: `workspace/orkestra-os-v3-3-config.md` — v3.3, com M1–M5, limiar inicial 0,75 não calibrado, `tool_allowlist_version = "1.0.0"`, `memory_compaction_version = "1.0.0"`, e `fase2_trigger_runs_per_day = X` pendente de decisão do Daniel.
-- Teste real MPRJ (candidato ao Golden, Doc 4, §4.4): `workspace/mprj-carteira-funcional/00-north-product-vision.md`, `02-probe-interview-guide.md`, `03-probe-opportunity-tree.md`.
-- Padronização de formato e terminologia (08/dez/2026, Doc 4, §4.14): Agent Skills, padrão aberto — https://agentskills.io; OWASP Top 10 para Aplicações Agênticas (ASI01–ASI10, 9/dez/2025); AgentDojo — https://arxiv.org/html/2406.13352v2/; Cemri et al., "Why Do Multi-Agent LLM Systems Fail?" (taxonomia MAST) — https://openreview.net/pdf?id=wM521FqPvI; skill `bot-audit` (rascunho 0.2.0-draft, Orkestra Bot v1.2-draft) — `workspace/goals/orkestra-os-v3-agentic-pipeline/files/orkestra-bot-skill-auditoria/orkestra-bot-skill-auditoria.md`.
+- v3.3: versão vigente anterior, com as 5 mudanças normativas M1 a M5.
+- v3.2.1-final: predecessora imediata, com as decisões D1–D5.
+- v3.2: roteador vendor-agnostic e guias de uso.
+- v3.1 Hardened: 42 Framework Skills, 3 Marchas, sincronização multi-tenant em `_AI_CONTEXT/`.
+- v3.0: documentação completa original, com detalhamento integral dos micro-frameworks e DDL das tabelas.
+- Padronização de formato e terminologia (08/dez/2026, Doc 4, §4.14): Agent Skills, padrão aberto — https://agentskills.io; OWASP Top 10 para Aplicações Agênticas (ASI01–ASI10, 9/dez/2025); AgentDojo — https://arxiv.org/html/2406.13352v2/; Cemri et al., "Why Do Multi-Agent LLM Systems Fail?" (taxonomia MAST) — https://openreview.net/pdf?id=wM521FqPvI; skill `bot-audit` (rascunho 0.2.0-draft, Orkestra Bot v1.2-draft) — https://github.com/danielct25/orkestra-bot-architecture/blob/main/skills/bot-audit/SKILL.md.
 
 ## 4.13 Adendo Normativo v3.3.1 — Perfil Abstrato `security-adversarial` e Security Gate do Revisor Crítico (16/dez/2026)
 
@@ -813,7 +811,7 @@ O catálogo de competências do Orkestra OS permanece estritamente congelado em 
 
 ## 4.14 Padronização de formato e terminologia — 08/dez/2026 (sem mudança normativa)
 
-Padronização aplicada a esta documentação em 08/dez/2026, por pedido do Daniel, a partir da revisão de estado da arte da skill de auditoria do Orkestra Bot. Nada aqui é norma nova: as mudanças normativas continuam sendo M1–M5 (regras 13–17) e o roadmap por fases continua o do Doc 4, §4.11.
+Padronização aplicada a esta documentação em 08/dez/2026, a partir da revisão de estado da arte da skill de auditoria do Orkestra Bot. Nada aqui é norma nova: as mudanças normativas continuam sendo M1–M5 (regras 13–17) e o roadmap por fases continua o do Doc 4, §4.11.
 
 | # | Frente | O que foi padronizado | Onde |
 |---|---|---|---|
@@ -824,9 +822,12 @@ Padronização aplicada a esta documentação em 08/dez/2026, por pedido do Dani
 | 5 | Avaliação em 4 pilares + MAST | Rótulos de achados por pilar (LLM, Memória, Ferramentas, Ambiente) e por modo de falha MAST; campos opcionais `pillar`, `mast_mode` e `audit_dimension` no Golden Dataset; percentuais de frequência da MAST não importados como taxas do Orkestra | Doc 4, §4.3 e §4.4 |
 | 6 | Modelo de auditoria do OpenBot | Skill `bot-audit` (rascunho `0.2.0-draft`, Orkestra Bot v1.2-draft) referenciada como skill de revisão externa à v3.3.1; casos aprovados alimentam o Golden Dataset e as evals EV-01 a EV-12 | Doc 1, §1.15; Doc 4, §4.11 |
 
-**O que esta padronização não fez:** não adicionou nenhum micro-framework ao catálogo (continuam 42) nem nenhuma skill (continuam 13); não apresentou a `bot-audit` como norma da v3.3; não inventou nenhum número medido — a medição do Orkestra só fecha depois de 20/dez/2026, com dezembro completo; não alterou M1–M5, as regras 1–17, o schema obrigatório nem o roadmap por fases. A estrutura da documentação foi preservada; as seções novas são acréscimos de padronização, não reescrita.
+**O que esta padronização não fez:** não adicionou nenhum micro-framework ao catálogo (continuam 42) nem nenhuma skill (continuam 13); não apresentou a `bot-audit` como norma da v3.3.1; não inventou nenhum número medido — a medição do Orkestra só fecha depois de 20/dez/2026, com dezembro completo; não alterou M1–M5, as regras 1–17, o schema obrigatório nem o roadmap por fases. A estrutura da documentação foi preservada; as seções novas são acréscimos de padronização, não reescrita.
 
 ---
 
 **Fim da Documentação Completa Orkestra OS v3.3.1 — 03/dez/2026 (v3.3), adendo de 16/dez/2026.**
-**Espelhado em `_AI_CONTEXT/` no Drive em 03/dez/2026, por confirmação do Daniel às 22h09. Próximo passo:** atualização da config de operação para v3.3 (ver `workspace/orkestra-os-v3-3-config.md`), e alimentação do Golden Dataset até 50 casos, com o MPRJ como primeiro teste real.
+
+Orkestra OS é propriedade de eklesy.co
+
+Daniel Candido | Sr. Product Manager | AI Strategy
