@@ -1,14 +1,16 @@
-# Orkestra OS — Documentação Completa v3.3
+# Orkestra OS — Documentação Completa v3.3.1
 
-**Versão:** v3.3
-**Data:** 03/dez/2026
+**Versão:** v3.3.1 (evolução minor compatível sobre v3.3, 16/dez/2026)
+**Data:** 03/dez/2026 (v3.3) · **Atualização:** 16/dez/2026 (Adendo Normativo §4.13)
 **Autoria:** Daniel Candido | eklesy.co
 **Tenant ativo:** `eklesy` | **Projeto ativo:** `orkestra-os`
 **Princípio orientador:** o Orkestra é uma esteira agêntica **agnóstica**. Pode e deve ser configurada **manualmente via chat em qualquer IA** (ChatGPT, Claude, Gemini, Copilot, DeepSeek, Perplexity) **ou via integrações** (MCP, LangGraph, n8n, Kafka, Antigravity, Slack/Teams bots). O núcleo — roteador, skills, regras e evals — é o mesmo nos dois modos. O que muda é só a camada de execução.
 
-**Status:** specs da v3.3 finalizadas neste documento em 03/dez/2026. Este arquivo é a fonte focal única. A v3.2.1-final, a v3.2, a v3.1 no Drive e a v3.0 continuam como fonte histórica; em conflito, vale este documento.
+**Status:** v3.3.1 é a versão vigente deste documento (specs da v3.3 finalizadas em 03/dez/2026; adendo minor compatível de 16/dez/2026 no Doc 4, §4.13). Este arquivo é a fonte focal única. A v3.3, a v3.2.1-final, a v3.2, a v3.1 no Drive e a v3.0 continuam como fonte histórica; em conflito, vale este documento.
 
-**Padronização de formato e terminologia — 08/dez/2026:** formato das skills no padrão aberto Agent Skills, mapeamento dos controles existentes contra o OWASP Top 10 para Aplicações Agênticas (ASI01–ASI10), linguagem padronizada de traces e contratos, e rótulos de achados pelos 4 pilares de avaliação e pela taxonomia MAST. Padronização apenas — sem mudança normativa, sem novo framework no catálogo (continuam 13 skills e 42 micro-frameworks) e sem número medido novo. Detalhe no Doc 4, §4.13.
+**Atualização v3.3 → v3.3.1 — 16/dez/2026:** inclusão do perfil abstrato `security-adversarial` e da sub-rotina de Security Gate & Patching no Revisor Crítico (Doc 4, §4.13). Minor compatível, zero breaking change: catálogo de 13 skills e 42 micro-frameworks mantido, schemas v3.3 preservados, fallback determinístico para `deep-reasoning`.
+
+**Padronização de formato e terminologia — 08/dez/2026:** formato das skills no padrão aberto Agent Skills, mapeamento dos controles existentes contra o OWASP Top 10 para Aplicações Agênticas (ASI01–ASI10), linguagem padronizada de traces e contratos, e rótulos de achados pelos 4 pilares de avaliação e pela taxonomia MAST. Padronização apenas — sem mudança normativa, sem novo framework no catálogo (continuam 13 skills e 42 micro-frameworks) e sem número medido novo. Detalhe no Doc 4, §4.14.
 
 ## Decisões D1–D5 — resolvidas sob o princípio agnóstico (preservadas, D4 atualizada)
 
@@ -51,7 +53,7 @@
 | **Doc 1 — Contexto do Orkestra OS Agentic SDLC** | Quem precisa entender o sistema | Identidade, genealogia, trilhas, etapas, skills, regras 1 a 17, agentes, sincronização, M1 a M5 em resumo, roadmap em resumo |
 | **Doc 2 — Guia de Configuração e Uso Manual** | Quem usa em qualquer chat de IA | Colar o prompt v3.3, descrever a demanda, ler o veredito, executar, exemplos por skill, como M1 a M5 funcionam no modo manual |
 | **Doc 3 — Guia de Configuração e Uso por Integração** | Quem implementa (MCP, LangGraph, n8n, bots) | Arquitetura em 5 camadas com staging, MCP + Tool Registry, Kafka (Fase 2), gateway, segurança e DLP, checklist de deploy por fase |
-| **Doc 4 — Documento Técnico, Specs, Evals e MLOps** | Quem opera e evolui o sistema | Schema v3.3, estado (Redis/Postgres), evals de roteador e de artefato, Golden Dataset 50, traço OpenTelemetry, Tool Registry, memória e compactação, prune, MLOps, changelog, roadmap, fontes, padronização de formato (§4.13) |
+| **Doc 4 — Documento Técnico, Specs, Evals e MLOps** | Quem opera e evolui o sistema | Schema v3.3, estado (Redis/Postgres), evals de roteador e de artefato, Golden Dataset 50, traço OpenTelemetry, Tool Registry, memória e compactação, prune, MLOps, changelog, roadmap, fontes, padronização de formato (§4.14) |
 
 ---
 
@@ -74,7 +76,8 @@ Na v3.3, a identidade não muda, mas ganha três garantias operacionais que ante
 - **v3.1 Hardened** — 28 frameworks legados → 42 Framework Skills, 3 Marchas, sincronização multi-tenant `_AI_CONTEXT/`.
 - **v3.2 Vendor-Agnostic** — roteador desacoplado de fornecedores, perfis abstratos, `SkillRoutingDecision`.
 - **v3.2.1-final** — ajustes de consistência + decisões D1–D5, sem mudar a arquitetura.
-- **v3.3** — este documento: 5 mudanças normativas M1 a M5 (eval de roteador + Golden 50, traço observável, Tool Registry, compactação automática, prune por uso), sem mudar o catálogo de 13 skills e 42 micro-frameworks, sem quebrar o schema obrigatório, sem remover alias.
+- **v3.3** — 5 mudanças normativas M1 a M5 (eval de roteador + Golden 50, traço observável, Tool Registry, compactação automática, prune por uso), sem mudar o catálogo de 13 skills e 42 micro-frameworks, sem quebrar o schema obrigatório, sem remover alias.
+- **v3.3.1** — este documento: adendo normativo minor compatível (16/dez/2026) com o perfil abstrato `security-adversarial` e o Security Gate do Revisor Crítico (Doc 4, §4.13); catálogo e schema preservados.
 
 ## 1.3 Regras inegociáveis
 
@@ -202,9 +205,9 @@ O catálogo de 42 micro-frameworks é um ponto de partida medido, não um monume
 
 Fase 0 Manual já opera. Fase 1 Execução durável (LangGraph + Postgres, sem Kafka obrigatório) é o primeiro deploy integrado. Fase 2 Event-driven em escala (Kafka com os 7 tópicos canônicos) só quando volume ou múltiplos consumidores justificarem, com gatilho parametrizado por tenant. Fase 3 Multi-tenant SaaS + A2A acrescenta adaptador Agent2Agent ao lado do MCP e RBAC por tenant. O detalhe com gatilhos e critérios de saída está no Doc 4, §4.11. O que é v3.4 (planejado) e v4.0 (major, breaking, com remoção do alias) também está lá.
 
-## 1.15 Skill de revisão `bot-audit` — referência externa à v3.3
+## 1.15 Skill de revisão `bot-audit` — referência externa à v3.3.1
 
-A skill `bot-audit` (rascunho `0.1.0-draft`, Orkestra Bot v1.1) é uma skill de revisão que audita bots antes da entrada em produção e quando uma eval cai, nas dez dimensões: perfil, `AGENTS.md`, skills, memórias, routines, delegação, harness, segurança, traces e handoffs. Ela entrega diagnóstico, proposta de reescrita e testes de validação — e nenhuma alteração é aplicada sem decisão nominal registrada.
+A skill `bot-audit` (rascunho `0.2.0-draft`, Orkestra Bot v1.2-draft) é uma skill de revisão que audita bots antes da entrada em produção e quando uma eval cai, nas dez dimensões: perfil, `AGENTS.md`, skills, memórias, routines, delegação, harness, segurança, traces e handoffs. Ela entrega diagnóstico, proposta de reescrita e testes de validação — e nenhuma alteração é aplicada sem decisão nominal registrada.
 
 A `bot-audit` **não** faz parte do catálogo da v3.3: não é a 14ª skill nem um 43º micro-framework. É referenciada aqui como skill de revisão do Orkestra Bot, e seus casos aprovados alimentam o Golden Dataset (Doc 4, §4.4) e as evals EV-01 a EV-12. A promoção a nó próprio só é decidida na v3.4, por uso medido e decisão nominal (M5, Doc 1, §1.13). O rascunho completo está em `workspace/goals/orkestra-os-v3-agentic-pipeline/files/orkestra-bot-skill-auditoria/orkestra-bot-skill-auditoria.md`.
 
@@ -753,13 +756,14 @@ O roadmap é por gatilho e critério de saída, não por data. Nenhuma fase come
 
 **O que é v3.3 (normativo, neste documento):** M1 a M5, regras 13 a 17, schema v3.3, Golden 50, traço, Tool Registry, compactação, prune. Tudo nesta seção marcado como Fase 0, 1 ou 2 acima já tem norma; Fase 3 tem norma de arquitetura, mas não de deploy.
 
-**O que é v3.4 (planejado, não normativo nesta versão):** LLM-as-a-Judge calibrado (juiz diferente do executor, rubrica cega, calibração humana amostral de 10% dos vereditos); planejamento em DAG validado antes da execução, com paralelismo explícito e dependências; auto-otimização de prompts como [Premissa — verificar] (DSPy/GEPA, a validar antes de adotar como norma); multimodalidade como extensão (imagem, voz, documento), não como núcleo; skill `bot-audit` (rascunho `0.1.0-draft`, Orkestra Bot v1.1) como skill de revisão candidata a nó próprio, decidida por uso medido e decisão nominal (M5).
+**O que é v3.4 (planejado, não normativo nesta versão):** LLM-as-a-Judge calibrado (juiz diferente do executor, rubrica cega, calibração humana amostral de 10% dos vereditos); planejamento em DAG validado antes da execução, com paralelismo explícito e dependências; auto-otimização de prompts como [Premissa — verificar] (DSPy/GEPA, a validar antes de adotar como norma); multimodalidade como extensão (imagem, voz, documento), não como núcleo; skill `bot-audit` (rascunho `0.2.0-draft`, Orkestra Bot v1.2-draft) como skill de revisão candidata a nó próprio, decidida por uso medido e decisão nominal (M5).
 
 **O que é v4.0 (major, breaking):** remoção do alias `pm-spec-kit-priorization` (D2); qualquer mudança de campo obrigatório do schema `SkillRoutingDecision`; remoção de skill ou micro-framework sem alias. A v4.0 exige migração do Golden Dataset, do Tool Registry e do gateway, com decisão nominal e plano de migração. Nada da v4.0 é norma da v3.3.
 
 ## 4.12 Fontes e rastreabilidade
 
-- v3.3 (este documento): `workspace/orkestra-os-v3-3-documentacao-completa.md`
+- v3.3.1 (este documento, adendo de 16/dez/2026): perfil `security-adversarial`, Security Gate no Revisor Crítico, catálogo e schema preservados (Doc 4, §4.13).
+- v3.3: `workspace/orkestra-os-v3-3-documentacao-completa.md`
 - v3.2.1-final (predecessora imediata): `workspace/orkestra-os-v3-2-1-documentacao-completa.md`
 - v3.0 integral: `workspace/user/files/Orkestra_OS_v3.0___Documenta__o_Completa__1__2_nocu.md`
 - v3.1 Drive: `ARCHITECTURE_CORE.md`, `ACTIVE_SNAPSHOT.md`, `INDEX.md`, `SYNC_PROTOCOL.md`, `Review, ORKESTRA`, `Discovery_PRD_Orkestra`, tutorial, manual, PRD/HUs, anexo AI SDLC — textos em `workspace/orkestra-drive/*.txt`
@@ -767,9 +771,47 @@ O roadmap é por gatilho e critério de saída, não por data. Nenhuma fase come
 - Consolidado anterior (rascunho v3.2.1): `workspace/orkestra-os-v3-2-consolidado.md` — substituído pela v3.2.1-final, que por sua vez é substituída por este documento.
 - Config de operação nesta conversa: `workspace/orkestra-os-v3-3-config.md` — v3.3, com M1–M5, limiar inicial 0,75 não calibrado, `tool_allowlist_version = "1.0.0"`, `memory_compaction_version = "1.0.0"`, e `fase2_trigger_runs_per_day = X` pendente de decisão do Daniel.
 - Teste real MPRJ (candidato ao Golden, Doc 4, §4.4): `workspace/mprj-carteira-funcional/00-north-product-vision.md`, `02-probe-interview-guide.md`, `03-probe-opportunity-tree.md`.
-- Padronização de formato e terminologia (08/dez/2026, Doc 4, §4.13): Agent Skills, padrão aberto — https://agentskills.io; OWASP Top 10 para Aplicações Agênticas (ASI01–ASI10, 9/dez/2025); AgentDojo — https://arxiv.org/html/2406.13352v2/; Cemri et al., "Why Do Multi-Agent LLM Systems Fail?" (taxonomia MAST) — https://openreview.net/pdf?id=wM521FqPvI; skill `bot-audit` (rascunho 0.1.0-draft, Orkestra Bot v1.1) — `workspace/goals/orkestra-os-v3-agentic-pipeline/files/orkestra-bot-skill-auditoria/orkestra-bot-skill-auditoria.md`.
+- Padronização de formato e terminologia (08/dez/2026, Doc 4, §4.14): Agent Skills, padrão aberto — https://agentskills.io; OWASP Top 10 para Aplicações Agênticas (ASI01–ASI10, 9/dez/2025); AgentDojo — https://arxiv.org/html/2406.13352v2/; Cemri et al., "Why Do Multi-Agent LLM Systems Fail?" (taxonomia MAST) — https://openreview.net/pdf?id=wM521FqPvI; skill `bot-audit` (rascunho 0.2.0-draft, Orkestra Bot v1.2-draft) — `workspace/goals/orkestra-os-v3-agentic-pipeline/files/orkestra-bot-skill-auditoria/orkestra-bot-skill-auditoria.md`.
 
-## 4.13 Padronização de formato e terminologia — 08/dez/2026 (sem mudança normativa)
+## 4.13 Adendo Normativo v3.3.1 — Perfil Abstrato `security-adversarial` e Security Gate do Revisor Crítico (16/dez/2026)
+
+Princípio D3 estrito preservado: o Orkestra OS permanece vendor-agnostic. Nenhum nome de modelo proprietário é canônico no núcleo. Todos os perfis abstratos são resolvidos por tenant no arquivo `orkestra.gateway.yaml`, podendo apontar para qualquer LLM/SLM de fronteira ou pesos abertos disponível no gateway.
+
+### 1. Novo Perfil Abstrato de Capacidade (`security-adversarial`)
+
+Definido como perfil especializado opcional em `orkestra.gateway.yaml` (ao lado de `fast-light`, `balanced-workhorse`, `deep-reasoning` e `deep-reasoning-xhigh`), com `reasoning_effort: high | xhigh` e `allowed_only_for: [ai-governance-finops-scale, sdd-bdd-requirements-forge, bot-audit (draft)]`, além do Revisor Crítico Tech/Negócio (`tech_business_architect`).
+
+Compatibilidade estrita com `SkillRoutingDecision` v3.3: campos obrigatórios inalterados. O campo `recommended_model_profile` continua com os enums canônicos no roteador, enquanto a camada de gateway/revisão resolve para `security-adversarial` quando `complexity_tier == "critical"` ou tags de segurança estiverem ativas, com fallback automático transparente para `deep-reasoning` se nenhum modelo de segurança específico estiver configurado.
+
+Snippet de configuração em `orkestra.gateway.yaml`:
+
+```yaml
+  security-adversarial:
+    reasoning_effort: high   # ou xhigh sob demanda crítica
+    model: "<modelo de auditoria adversária do gateway ativo — verificar disponibilidade>"
+    fallback_profile: deep-reasoning   # fallback determinístico se modelo não disponível
+    allowed_only_for: [ai-governance-finops-scale, sdd-bdd-requirements-forge, bot-audit, tech_business_architect]
+```
+
+### 2. Sub-rotina de Security Gate & Patching no Revisor Crítico (`tech_business_architect`)
+
+**Gatilho:** ativado automaticamente para entregáveis com superfícies críticas — fluxos de autenticação/autorização, políticas RBAC/RLS, motores financeiros/fiscais, tratamento de PII, APIs externas e specs de MCP/agentes.
+
+**Estágio 1 (Triagem — `fast-light` + linters determinísticos):** varre o artefato a custo mínimo para identificar superfícies de alto risco e pré-requisitos antes de acionar inferência pesada.
+
+**Estágio 2 (Verificação Adversária — `security-adversarial` / fallback `deep-reasoning`):** rastreamento de fluxo de dados contra falhas lógicas, bypass de autorização, injeção indireta e tool poisoning. Gera caso de teste mínimo de falha (PoC) em sandbox e propõe patch cirúrgico acompanhado de cenário de validação Gherkin/BDD.
+
+**Garantias inegociáveis do gate:** teto de custo `max_budget_usd` mantido (padrão US$ 0,50/run, D1); sanitização DLP pré-inferência estrita (Regras 10 e 14); nenhum patch ou merge autônomo em produção sem aprovação de decisor nominal no HITL (Regra 2); e emissão obrigatória do span OpenTelemetry `review.security_gate` com `trace_id = run_id`.
+
+### 3. Alinhamento com Catálogo (Regra M5) e Changelog v3.3 → v3.3.1
+
+O catálogo de competências do Orkestra OS permanece estritamente congelado em 13 Skills Especialistas e 42 Micro-Frameworks. Nenhuma nova skill é adicionada sem o processo de telemetria e decisão nominal estipulado pela regra M5.
+
+| Versão | Tipo | Mudança Normativa | Impacto |
+|---|---|---|---|
+| v3.3 → v3.3.1 | Minor compatível (Adendo §4.13) | Inclusão do perfil abstrato `security-adversarial` e sub-rotina de Security Gate & Patching no Revisor Crítico. | Zero breaking change: catálogo de 13 skills e 42 micro-frameworks mantido, schemas v3.3 preservados, fallback determinístico. |
+
+## 4.14 Padronização de formato e terminologia — 08/dez/2026 (sem mudança normativa)
 
 Padronização aplicada a esta documentação em 08/dez/2026, por pedido do Daniel, a partir da revisão de estado da arte da skill de auditoria do Orkestra Bot. Nada aqui é norma nova: as mudanças normativas continuam sendo M1–M5 (regras 13–17) e o roadmap por fases continua o do Doc 4, §4.11.
 
@@ -780,11 +822,11 @@ Padronização aplicada a esta documentação em 08/dez/2026, por pedido do Dani
 | 3 | Segurança agêntica (OWASP ASI01–ASI10 + AgentDojo) | Mapeamento dos controles já existentes contra os 10 riscos ASI, como lente de revisão; desenho de teste do AgentDojo (tarefa legítima e tarefa injetada medidas separadamente) como referência para futuros casos do Golden | Doc 3, §3.7 |
 | 4 | Assurance por traces | Linguagem padronizada: contrato por passo, replay determinístico, governança em runtime em modo de observação antes de bloqueio | Doc 1, §1.10; Doc 4, §4.5 |
 | 5 | Avaliação em 4 pilares + MAST | Rótulos de achados por pilar (LLM, Memória, Ferramentas, Ambiente) e por modo de falha MAST; campos opcionais `pillar`, `mast_mode` e `audit_dimension` no Golden Dataset; percentuais de frequência da MAST não importados como taxas do Orkestra | Doc 4, §4.3 e §4.4 |
-| 6 | Modelo de auditoria do OpenBot | Skill `bot-audit` (rascunho `0.1.0-draft`, Orkestra Bot v1.1) referenciada como skill de revisão externa à v3.3; casos aprovados alimentam o Golden Dataset e as evals EV-01 a EV-12 | Doc 1, §1.15; Doc 4, §4.11 |
+| 6 | Modelo de auditoria do OpenBot | Skill `bot-audit` (rascunho `0.2.0-draft`, Orkestra Bot v1.2-draft) referenciada como skill de revisão externa à v3.3.1; casos aprovados alimentam o Golden Dataset e as evals EV-01 a EV-12 | Doc 1, §1.15; Doc 4, §4.11 |
 
 **O que esta padronização não fez:** não adicionou nenhum micro-framework ao catálogo (continuam 42) nem nenhuma skill (continuam 13); não apresentou a `bot-audit` como norma da v3.3; não inventou nenhum número medido — a medição do Orkestra só fecha depois de 20/dez/2026, com dezembro completo; não alterou M1–M5, as regras 1–17, o schema obrigatório nem o roadmap por fases. A estrutura da documentação foi preservada; as seções novas são acréscimos de padronização, não reescrita.
 
 ---
 
-**Fim da Documentação Completa Orkestra OS v3.3 — 03/dez/2026.**
+**Fim da Documentação Completa Orkestra OS v3.3.1 — 03/dez/2026 (v3.3), adendo de 16/dez/2026.**
 **Espelhado em `_AI_CONTEXT/` no Drive em 03/dez/2026, por confirmação do Daniel às 22h09. Próximo passo:** atualização da config de operação para v3.3 (ver `workspace/orkestra-os-v3-3-config.md`), e alimentação do Golden Dataset até 50 casos, com o MPRJ como primeiro teste real.

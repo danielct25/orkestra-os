@@ -1,0 +1,27 @@
+# Changelog — Orkestra OS
+
+Orkestra OS é propriedade de eklesy.co
+
+Daniel Candido | Sr. Product Manager | AI Strategy
+
+## 2026-12-16 — v3.3 → v3.3.1 (minor compatível)
+
+Atualização a partir da documentação completa (Google Doc) revisada em 16/dez/2026.
+
+**O que foi atualizado:**
+
+- Novo perfil abstrato de capacidade `security-adversarial` em `orkestra.gateway.yaml`, ao lado de `fast-light`, `balanced-workhorse`, `deep-reasoning` e `deep-reasoning-xhigh`, com `reasoning_effort: high | xhigh`, acesso restrito via `allowed_only_for` e fallback determinístico para `deep-reasoning` (Doc 4, §4.13).
+- Sub-rotina de Security Gate & Patching no Revisor Crítico (`tech_business_architect`): triagem econômica em `fast-light` + linters determinísticos e verificação adversária sob demanda, com PoC em sandbox, patch cirúrgico com cenário Gherkin/BDD, DLP pré-inferência, HITL com decisor nominal e span OpenTelemetry `review.security_gate` com `trace_id = run_id`.
+- Compatibilidade estrita com `SkillRoutingDecision` v3.3: campos obrigatórios inalterados; a resolução para `security-adversarial` acontece na camada de gateway/revisão quando `complexity_tier == "critical"` ou tags de segurança estão ativas.
+- Referência à skill `bot-audit` atualizada para o rascunho `0.2.0-draft` (Orkestra Bot v1.2-draft), que continua fora do catálogo.
+- A seção de padronização de formato e terminologia (08/dez/2026, sem mudança normativa) foi renumerada de §4.13 para §4.14 para o adendo normativo ocupar o §4.13, como na documentação de origem.
+
+**O que não mudou:** catálogo congelado em 13 Skills Especialistas e 42 Micro-Frameworks (regra M5), schemas v3.3 preservados, zero breaking change, teto `max_budget_usd` padrão de US$ 0,50/run mantido.
+
+## 2026-12-08 — Padronização v3.3 (sem mudança normativa)
+
+Formato Agent Skills, mapeamento OWASP ASI01–ASI10, linguagem de traces e contratos, rótulos pelos 4 pilares de avaliação e pela taxonomia MAST (hoje Doc 4, §4.14).
+
+## 2026-12-04 — Publicação inicial
+
+Documentação Completa v3.3, LICENSE MIT e links cruzados para Orkestra Bot Architecture e Kit PM de IA.

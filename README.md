@@ -12,7 +12,8 @@ Pode ser configurado manualmente via chat em qualquer IA ou via integrações (M
 
 ## Documentação
 
-- [Documentação Completa v3.3](docs/orkestra-os-v3.3.md)
+- [Documentação Completa v3.3.1](docs/orkestra-os-v3.3.md)
+- [Changelog](CHANGELOG.md)
 
 A documentação inclui:
 
@@ -21,10 +22,11 @@ A documentação inclui:
 - 13 skills e 42 micro-frameworks
 - 3 marchas: Lean, Standard e Enterprise
 - Regras, evals, Golden Dataset, Tool Registry, traço observável e FinOps
+- Perfil abstrato `security-adversarial` e Security Gate do Revisor Crítico (adendo v3.3.1, §4.13)
 
 ## Versão
 
-v3.3 — versão vigente deste repositório.
+v3.3.1 — versão vigente deste repositório (evolução minor compatível sobre v3.3, 16/dez/2026).
 
 ---
 
@@ -32,5 +34,5 @@ Orkestra OS • AI Governance & FinOps at Scale | eklesy.co
 
 ## Veja também
 
-- [Orkestra Bot Architecture v1.1](https://github.com/danielct25/orkestra-bot-architecture)
+- [Orkestra Bot Architecture v1.2-draft](https://github.com/danielct25/orkestra-bot-architecture)
 - [Kit PM de IA](https://github.com/danielct25/kit-pm-ia) — templates para Product Managers de IA
