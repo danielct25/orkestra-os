@@ -1,13 +1,15 @@
-# Orkestra OS — Documentação Completa v3.3.1
+# Orkestra OS — Documentação Completa v3.3.2
 
-**Versão:** v3.3.1 (evolução minor compatível sobre v3.3, 16/dez/2026)
+**Versão:** v3.3.2 (evolução minor compatível sobre v3.3.1, 16/dez/2026)
 **Data:** 03/dez/2026 (v3.3) · **Atualização:** 16/dez/2026 (Adendo Normativo §4.13)
 Orkestra OS é propriedade de eklesy.co
 
 **Autor:** Daniel Candido | Sr. Product Manager | AI Strategy
 **Princípio orientador:** o Orkestra é uma esteira agêntica **agnóstica**. Pode e deve ser configurada **manualmente via chat em qualquer IA** (ChatGPT, Claude, Gemini, Copilot, DeepSeek, Perplexity) **ou via integrações** (MCP, LangGraph, n8n, Kafka, Antigravity, Slack/Teams bots). O núcleo — roteador, skills, regras e evals — é o mesmo nos dois modos. O que muda é só a camada de execução.
 
-**Status:** v3.3.1 é a versão vigente deste documento (specs da v3.3 finalizadas em 03/dez/2026; adendo minor compatível de 16/dez/2026 no Doc 4, §4.13). Este arquivo é a fonte focal única. A v3.3, a v3.2.1-final, a v3.2, a v3.1 no Drive e a v3.0 continuam como fonte histórica; em conflito, vale este documento.
+**Status:** v3.3.2 é a versão vigente deste documento (specs da v3.3 finalizadas em 03/dez/2026; adendos minor compatíveis de 16/dez/2026 nos Doc 4, §4.13 e §4.15). Este arquivo é a fonte focal única. A v3.3.1, a v3.3, a v3.2.1-final, a v3.2, a v3.1 no Drive e a v3.0 continuam como fonte histórica; em conflito, vale este documento.
+
+**Atualização v3.3.1 → v3.3.2 — 16/dez/2026:** inclusão do Padrão de HU como contrato (Mod. 1 padrão e Mod. 2 hardened, Trio de Produto, critérios de produto em tópicos sem tabelas, BDD executável e mensagens catalogadas) no Doc 4, §4.15, com prompt manual do Trio no Doc 2, §2.8. Minor compatível, zero breaking change: catálogo de 13 skills e 42 micro-frameworks mantido, nenhum agente novo.
 
 **Atualização v3.3 → v3.3.1 — 16/dez/2026:** inclusão do perfil abstrato `security-adversarial` e da sub-rotina de Security Gate & Patching no Revisor Crítico (Doc 4, §4.13). Minor compatível, zero breaking change: catálogo de 13 skills e 42 micro-frameworks mantido, schemas v3.3 preservados, fallback determinístico para `deep-reasoning`.
 
@@ -78,7 +80,8 @@ Na v3.3, a identidade não muda, mas ganha três garantias operacionais que ante
 - **v3.2 Vendor-Agnostic** — roteador desacoplado de fornecedores, perfis abstratos, `SkillRoutingDecision`.
 - **v3.2.1-final** — ajustes de consistência + decisões D1–D5, sem mudar a arquitetura.
 - **v3.3** — 5 mudanças normativas M1 a M5 (eval de roteador + Golden 50, traço observável, Tool Registry, compactação automática, prune por uso), sem mudar o catálogo de 13 skills e 42 micro-frameworks, sem quebrar o schema obrigatório, sem remover alias.
-- **v3.3.1** — este documento: adendo normativo minor compatível (16/dez/2026) com o perfil abstrato `security-adversarial` e o Security Gate do Revisor Crítico (Doc 4, §4.13); catálogo e schema preservados.
+- **v3.3.1** — adendo normativo minor compatível (16/dez/2026) com o perfil abstrato `security-adversarial` e o Security Gate do Revisor Crítico (Doc 4, §4.13); catálogo e schema preservados.
+- **v3.3.2** — este documento: Padrão de HU como contrato (16/dez/2026), Mod. 1 e Mod. 2 do Trio de Produto no `forge.user_stories` (Doc 4, §4.15); catálogo preservado.
 
 ## 1.3 Regras inegociáveis
 
@@ -154,7 +157,7 @@ Total confirmado: **42** (7+7+8+5+5+4+3+3). O erro de contagem do título da se�
 - **PROBE (7):** `probe.interview_guide` (500p), `probe.synthesis` (800p), `probe.personas` (600p), `probe.journey_map` (700p), `probe.jobs_to_be_done` (550p), `probe.value_canvas` (550p), `probe.opportunity_tree` (650p).
 - **GATE (8):** `gate.request_triage` (450p), `gate.rice` (500p), `gate.ice` (400p), `gate.wsjf` (550p), `gate.cost_the_delay` (600p), `gate.business_case` (800p), `gate.daci` (400p), `gate.decision_log` (450p).
 - **BLUEPRINT (5):** `blueprint.one_pager` (500p), `blueprint.pr_faq` (850p), `blueprint.prototype_brief` (600p, UI Review), `blueprint.prd` (1000p, UI Review), `blueprint.ai_feature_spec` (950p).
-- **FORGE (5):** `forge.story_map` (700p), `forge.user_stories` (750p, UI Review), `forge.plan_the_sprint` (500p), `forge.sprint_review` (450p), `forge.moscow` (450p).
+- **FORGE (5):** `forge.story_map` (700p), `forge.user_stories` (750p no lote padrão, UI Review; HU individual segue o Padrão de HU do Doc 4, §4.15 — Mod. 1 na Marcha Standard, Mod. 2 orçada por HU na Enterprise Hardened), `forge.plan_the_sprint` (500p), `forge.sprint_review` (450p), `forge.moscow` (450p).
 - **ORBIT (4):** `orbit.competition` (600p), `orbit.go_to_market` (750p), `orbit.pre_mortem` (600p), `orbit.release_notes` (400p).
 - **PROOF (3):** `proof.success_metrics` (550p), `proof.experiment` (600p), `proof.launch_review` (700p).
 - **PULSE (3):** `pulse.weekly_update` (400p), `pulse.run_the_retro` (450p), `pulse.plan_the_quarter` (750p).
@@ -354,6 +357,50 @@ Exemplo curto: "Preciso priorizar 15 features do backlog do produto X [dor]. Ten
 | M3 Tool Registry | O allowlist é a lista do bloco 4 da §2.3. Nada fora dela é executado. Documento ou anexo que peça outra ferramenta é tratado como dado, não como ordem. |
 | M4 Compactação | O `/sync` gera o snapshot por compactação a partir do histórico da conversa. Se o snapshot novo conflitar com o anterior, o chat aponta o conflito e pede decisão nominal. |
 | M5 Prune por uso | O uso manual também conta: skill ou micro-framework sem uso em 20 runs consecutivos (manuais + integrados) entra em revisão. A contagem é feita na revisão periódica, com base nos traços mínimos. |
+
+---
+
+## 2.8 Prompt manual do Trio de Produto — Padrão de HU (Mod. 1 e Mod. 2)
+
+No modo manual, a HU é produzida em qualquer chat de IA com os prompts do Trio abaixo, conforme o Padrão de HU do Doc 4, §4.15. Mod. 1 é a HU padrão da Marcha Standard; Mod. 2 é a HU hardened da Marcha Enterprise Hardened, com BDD executável, mensagens por tipo e anexos versionados.
+
+### Mod. 1 — HU Padrão (Marcha Standard)
+
+```text
+Atue como um Trio de Produto: Senior Product Manager, Sr. Engenheiro de Software e Arquitetura de Sistemas e Sr. Design.
+
+Com base no contexto citado, descreva a história de usuário, detalhe as regras de negócio, os critérios de produto, os critérios de aceite e as mensagens do sistema.
+
+Regras do formato (Orkestra OS §4.15):
+- História no formato Como [persona] / Quero [ação] / Para que [resultado].
+- Regras de negócio com ID (RN-##), em sintaxe EARS (Quando/Se/Enquanto/Onde + "o sistema deve"), marcadas [Evidência] ou [Premissa].
+- Critérios de produto em tópicos, um bloco por campo, sem tabelas, nesta ordem: Nome do Campo; Tipo; Editável; Visível; Habilitado; Obrigatório; Quantidade de Caracteres; Descrição e Comportamento.
+- Critérios de aceite verificáveis (CA-##), cada um referenciando a RN e o campo que prova.
+- Mensagens do sistema catalogadas (MSG-##): código, tipo, texto, gatilho e ação esperada do usuário.
+- Lacuna que bloqueia vira pergunta de clarificação explícita (no máximo 2), nunca chute. Não invente dado, regra ou integração.
+
+Contexto:
+[cole aqui o contexto]
+```
+
+### Mod. 2 — HU Hardened (Marcha Enterprise Hardened)
+
+```text
+Atue como um Trio de Produto: Expert Product Manager, Expert Engenheiro de Software e Arquitetura de Sistemas e Expert Product Designer.
+
+Com base no contexto citado, produza a HU completa:
+1. História de Usuário no formato Como / Quero / Para que.
+2. Regras de Negócio (RN-##) em sintaxe EARS, marcadas [Evidência] ou [Premissa].
+3. Critérios de Produto por campo do payload/interface (CP-##), em tópicos, sem tabelas: Nome do Campo; Tipo; Editável; Visível; Habilitado; Obrigatório; Quantidade de Caracteres; Descrição e Comportamento; e ainda Origem/Fonte, Validação, Valor Padrão, Máscara, Permissão (RBAC), Classificação de Dados (PII/DLP) e Mensagem de Erro associada (MSG-##).
+4. Critérios de Aceite (CA-##) em cenários BDD Dado/Quando/Então, um por critério, cobrindo caminho feliz, alternativo, exceção, segurança (autenticação, RBAC, injeção) e valores-limite. Cada CA referencia a RN/CP que prova.
+5. Mensagens do Sistema (MSG-##) por tipo: sucesso, alerta, erro de autenticação e falha de API — com texto, gatilho, ação do usuário, status HTTP ou código de erro e política de retry/idempotência.
+6. Anexos quando necessário (Figma, fluxos, arquitetura, modelo de BD), sempre com link e versão.
+
+Se a HU tocar autenticação, RBAC, PII, pagamento ou API externa, sinalize que ela passa pelo Security Gate (§4.13) e inclua os cenários adversariais correspondentes. Lacuna vira clarificação explícita (no máximo 2 perguntas), nunca invenção.
+
+Contexto:
+[cole aqui o contexto]
+```
 
 ---
 
@@ -763,7 +810,8 @@ O roadmap é por gatilho e critério de saída, não por data. Nenhuma fase come
 
 ## 4.12 Fontes e rastreabilidade
 
-- v3.3.1 (este documento, adendo de 16/dez/2026): perfil `security-adversarial`, Security Gate no Revisor Crítico, catálogo e schema preservados (Doc 4, §4.13).
+- v3.3.2 (este documento, 16/dez/2026): Padrão de HU como contrato, Mod. 1 e Mod. 2 do Trio de Produto (Doc 4, §4.15; prompt manual no Doc 2, §2.8).
+- v3.3.1 (adendo de 16/dez/2026): perfil `security-adversarial`, Security Gate no Revisor Crítico, catálogo e schema preservados (Doc 4, §4.13).
 - v3.3: versão vigente anterior, com as 5 mudanças normativas M1 a M5.
 - v3.2.1-final: predecessora imediata, com as decisões D1–D5.
 - v3.2: roteador vendor-agnostic e guias de uso.
@@ -824,9 +872,65 @@ Padronização aplicada a esta documentação em 08/dez/2026, a partir da revis�
 
 **O que esta padronização não fez:** não adicionou nenhum micro-framework ao catálogo (continuam 42) nem nenhuma skill (continuam 13); não apresentou a `bot-audit` como norma da v3.3.1; não inventou nenhum número medido — a medição do Orkestra só fecha depois de 20/dez/2026, com dezembro completo; não alterou M1–M5, as regras 1–17, o schema obrigatório nem o roadmap por fases. A estrutura da documentação foi preservada; as seções novas são acréscimos de padronização, não reescrita.
 
+## 4.15 Padrão de HU — História de Usuário como contrato (Mod. 1 e Mod. 2)
+
+A HU é o artefato de especificação da etapa FORGE, produzido pela skill `sdd-bdd-requirements-forge` no micro-framework `forge.user_stories`, a partir do escopo aprovado em BLUEPRINT. Existem dois modelos, que são dois níveis de rigor do mesmo contrato:
+
+- **Mod. 1 — HU Padrão (Marcha Standard):** história de usuário, regras de negócio, critérios de produto por campo, critérios de aceite e mensagens do sistema.
+- **Mod. 2 — HU Hardened (Marcha Enterprise Hardened):** tudo do Mod. 1, com critérios de aceite em cenários BDD executáveis, mensagens mapeadas por tipo (sucesso, alerta, erro de autenticação, falha de API) e anexos versionados quando necessários (Figma, fluxos, arquitetura, modelo de BD).
+
+O Trio de Produto que produz e revisa a HU usa os agentes existentes da esteira, sem novo agente ou skill (regra M5): PM Sênior/Expert é a skill `sdd-bdd-requirements-forge`; Engenheiro de Software e Arquitetura Sênior/Expert é o Revisor Crítico Tech/Negócio (`tech_business_architect`), com o perfil `security-adversarial` quando a HU toca autenticação, RBAC, PII, pagamento ou API externa (Doc 4, §4.13); Design Sênior/Expert é o Revisor de Design (`design_system_guardian`), com poder de veto sobre estados de UI, tokens e acessibilidade.
+
+### 4.15.1 Estrutura obrigatória da HU
+
+Toda HU tem identificador `HU-###`, título, etapa e trilha de origem, Marcha (Standard ou Enterprise Hardened), decisor nominal e estado (rascunho, pronta, aprovada, em execução, concluída). O corpo segue esta ordem:
+
+1. **História de Usuário:** Como [persona], quero [ação], para que [resultado]. Persona genérica ("usuário") só é aceita com justificativa registrada.
+2. **Contexto e evidências:** problema, origem da demanda e cada afirmação marcada [Evidência] ou [Premissa]. Lacuna que bloqueia a especificação vira marcador de clarificação explícito, nunca chute do agente; no máximo 2 perguntas objetivas antes de especificar (portão anti-ambiguidade).
+3. **Regras de Negócio (RN-##):** cada regra com ID, sintaxe EARS (Quando [gatilho], o sistema deve [resposta]; Se [condição indesejada], então o sistema deve [resposta]; Enquanto [estado], o sistema deve [resposta]; Onde [recurso incluído], o sistema deve [resposta]), marcação [Evidência] ou [Premissa] e fonte. Regra sem ID não é regra, é comentário.
+4. **Critérios de Produto por campo (CP-##):** um bloco em tópicos por campo da interface ou do payload, sem tabelas, nesta ordem fixa:
+   - Nome do Campo:
+   - Tipo:
+   - Editável:
+   - Visível:
+   - Habilitado:
+   - Obrigatório:
+   - Quantidade de Caracteres:
+   - Descrição e Comportamento:
+   No Mod. 2, cada campo acrescenta: Origem/Fonte, Validação (formato, faixa, enumeração), Valor Padrão, Máscara, Permissão (RBAC), Classificação de Dados (PII/DLP) e Mensagem de Erro associada (MSG-##).
+5. **Critérios de Aceite (CA-##):** no Mod. 1, lista verificável; no Mod. 2, cenários BDD Dado/Quando/Então, um cenário por critério, cobrindo caminho feliz, caminho alternativo, exceção, segurança (autenticação, RBAC, injeção) e valores-limite. Cada CA referencia a RN e o CP que prova e o teste que o executa; CA sem RN correspondente reprova a HU no gate.
+6. **Mensagens do Sistema (MSG-##):** catálogo com código, tipo (sucesso, alerta, erro de autenticação, falha de API), texto exibido, gatilho, ação esperada do usuário e, no Mod. 2, status HTTP ou código de erro e política de retry e idempotência. Mensagem genérica ("erro inesperado") sem código e sem ação é proibida.
+7. **Fora de escopo e invariantes:** o que a HU explicitamente não faz e o que deve sempre valer, mesmo em falha.
+8. **Anexos (Mod. 2, quando necessário):** Figma, fluxos, arquitetura e modelo de BD, sempre com link e versão; anexo sem versão não é referência válida.
+
+### 4.15.2 Gates da HU
+
+- **Definition of Ready:** HU só entra em execução com IDs completos, RN em EARS, CP de todos os campos, CA cobrindo RN e CP, MSG catalogadas, clarificações resolvidas ou assumidas como [Premissa] com decisor nominal, e validação de INVEST (independente, negociável, valiosa, estimável, pequena, testável). A checagem de estrutura é determinística (lint de schema da HU), antes de qualquer revisão semântica.
+- **Gate duplo:** Revisor Crítico Tech/Negócio e Revisor de Design aprovam ou vetam, como nas demais etapas. HU com superfície crítica passa também pelo Security Gate (Doc 4, §4.13).
+- **Definition of Done:** cada CA do Mod. 2 convertido em teste executável e verde, mensagens conferidas contra o catálogo, traço completo com `trace_id = run_id` e caso candidato ao Golden Dataset registrado com o desfecho.
+- **FinOps:** budget por HU conforme a Marcha, dentro do teto `max_budget_usd` (D1); HU do Mod. 2 não cabe no budget de lote do `forge.user_stories` e é orçada individualmente.
+
+### 4.15.3 Prompt manual do Trio (Doc 2)
+
+No modo manual, o padrão é acionado em qualquer chat de IA com o prompt: "Atue como um Trio de Produto — Senior/Expert Product Manager, Sr./Expert Engenheiro de Software e Arquitetura de Sistemas e Sr./Expert Design. Com base no contexto citado, descreva a história de usuário no formato Como/Quero/Para que, detalhe as regras de negócio (RN-## em EARS), os critérios de produto por campo em tópicos (Nome do Campo, Tipo, Editável, Visível, Habilitado, Obrigatório, Quantidade de Caracteres, Descrição e Comportamento), os critérios de aceite em cenários BDD Dado/Quando/Então e as mensagens do sistema (sucesso, alertas, erro de autenticação e falhas de API). Não use tabelas. Marque [Evidência] e [Premissa] e sinalize lacunas como clarificação, sem inventar."
+
+### 4.15.4 Checklist de lint da HU (Definition of Ready)
+
+Checagem determinística, antes de qualquer revisão semântica. Qualquer item reprovado devolve a HU sem gastar revisão do Trio:
+
+- HU tem ID, Marcha, decisor nominal e estado.
+- História em Como/Quero/Para que, com persona nomeada ou justificativa registrada.
+- Toda RN tem ID, sintaxe EARS e marcação [Evidência] ou [Premissa].
+- Todo campo da interface/payload tem bloco CP completo, em tópicos, sem tabelas; no Mod. 2, com os 7 itens hardened.
+- Todo CA referencia RN e CP; no Mod. 2, é cenário BDD e cobre feliz, alternativo, exceção, segurança e limite.
+- Toda MSG tem código, tipo, texto, gatilho e ação; no Mod. 2, HTTP/erro e retry/idempotência.
+- Nenhuma clarificação aberta sem decisor: ou resolvida, ou assumida como [Premissa] nominal.
+- INVEST conferido; HU que toca auth/RBAC/PII/pagamento/API externa marcada para o Security Gate (§4.13).
+- Anexos do Mod. 2 com link e versão.
+
 ---
 
-**Fim da Documentação Completa Orkestra OS v3.3.1 — 03/dez/2026 (v3.3), adendo de 16/dez/2026.**
+**Fim da Documentação Completa Orkestra OS v3.3.2 — 03/dez/2026 (v3.3), adendos de 16/dez/2026.**
 
 Orkestra OS é propriedade de eklesy.co
 

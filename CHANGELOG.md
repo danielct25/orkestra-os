@@ -4,6 +4,18 @@ Orkestra OS é propriedade de eklesy.co
 
 Daniel Candido | Sr. Product Manager | AI Strategy
 
+## 2026-12-16 — v3.3.1 → v3.3.2 (minor compatível)
+
+**O que foi atualizado:**
+
+- Novo Padrão de HU como contrato (Doc 4, §4.15): Mod. 1 padrão (Marcha Standard) e Mod. 2 hardened (Marcha Enterprise Hardened) do Trio de Produto, na skill `sdd-bdd-requirements-forge` e no micro-framework `forge.user_stories`, sem agente ou skill novos.
+- Estrutura obrigatória com IDs rastreáveis (`HU-###`, `RN-##` em sintaxe EARS, `CP-##`, `CA-##`, `MSG-##`), critérios de produto por campo em tópicos sem tabelas, critérios de aceite em BDD no Mod. 2, mensagens do sistema catalogadas por tipo, fora de escopo, invariantes e anexos versionados.
+- Gates da HU: Definition of Ready com lint determinístico e INVEST, gate duplo com Security Gate quando aplicável (§4.13), Definition of Done com CA convertido em teste executável e FinOps por HU.
+- Prompts manuais do Trio Mod. 1 e Mod. 2 no Doc 2, §2.8, prontos para qualquer chat de IA.
+- Igualação Drive ↔ Git mantida: mesmo conteúdo no GitHub, no Google Doc e no espelho Markdown do Drive, verificado por leitura de retorno.
+
+**O que não mudou:** catálogo congelado em 13 Skills Especialistas e 42 Micro-Frameworks, schemas preservados, zero breaking change.
+
 ## 2026-12-16 — v3.3 → v3.3.1 (minor compatível)
 
 Atualização a partir da documentação completa (Google Doc) revisada em 16/dez/2026.
