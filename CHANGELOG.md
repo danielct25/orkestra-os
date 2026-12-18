@@ -4,6 +4,16 @@ Orkestra OS é propriedade de eklesy.co
 
 Daniel Candido | Sr. Product Manager | AI Strategy
 
+## [3.3.3] - 2026-12-18
+
+### Added
+- **Roteamento de Modelos (Helium / Titanium):** **Gemini Helium** (`low`/`medium`/`high`, com `xhigh` sob demanda) como **binding recomendado** dos perfis abstratos `fast-light`/`balanced-workhorse` (worker padrão de alto volume e baixa latência), e **Gemini Titanium** (`high`/`xhigh`) como binding recomendado de `security-adversarial`/`deep-reasoning` em `xhigh` para análises de cibersegurança, risco elevado/LGPD e escalonamentos críticos — no gateway do tenant, sem substituir a abstração agnóstica (D3). Titanium tem acesso restrito (parceiros aprovados): escalonamento só com acesso aprovado; sem acesso, `security-adversarial` abstrato + HITL obrigatório.
+- **Contrato de Envelope de Subagente (`1.0.0`):** adicionados `schemas/subagent-envelope.schema.json` e `adapters/subagent_envelope.py` (Pydantic v2 com `extra="forbid"`) para padronizar `idempotency_key`, `run_id`, `trace_id` (= `run_id`), `tenant_id`, `project_id`, `worker`, `scope`, `dlp_status`, `grounding` (`closed_world_only`, `context_snapshot_id`, `evidence_refs`), `eval_status`, `retry_count`, `error_codes` e `payload`. Envelope de nível subagente, complementar aos envelopes canônicos do Orkestra Bot (§4). Grounding estrito como regra: `closed_world_only=true` exige ao menos um `evidence_refs`; `dlp_status.has_secrets=true` ⇒ `blocked` + HITL, sem retry.
+- **Política do `Self-Eval Gate`:** padronizados *fan-out*/*fan-in* com *partial retry* (máx. 2 tentativas por subagente), *fallback* cruzado entre famílias de modelos e escalonamento para Titanium (com acesso aprovado; sem acesso, `security-adversarial` abstrato) e/ou HITL em falhas de segurança, *prompt injection* ou vazamento DLP (Doc 4, §4.16; pacote consolidado em `docs/v3.3.3-patch.md`).
+
+### Changed
+- **Orkestra OS & Orkestra Bot:** evolução pontual preservando a abstração agnóstica de LLMs e *bots* plugáveis (ex.: Muse, OpenBot, GrokBot, OpenAI, Claude e Gemini), sem acoplamento obrigatório a orquestradores específicos. Catálogo congelado em 13 skills e 42 micro-frameworks, nenhum agente novo.
+
 ## 2026-12-16 — v3.3.1 → v3.3.2 (minor compatível)
 
 **O que foi atualizado:**

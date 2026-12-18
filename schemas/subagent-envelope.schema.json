@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://orkestra.local/schemas/subagent-envelope.schema.json",
+  "title": "OrkestraSubagentEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "Envelope de subagente (nível subagente), complementar aos envelopes canônicos de entrada/saída do Orkestra Bot (§4) — não os substitui. trace_id deve ser igual a run_id (run pai); a igualdade é imposta pelo validador do adapter (Pydantic), pois JSON Schema não compara dois campos.",
+  "required": [
+    "envelope_version",
+    "idempotency_key",
+    "run_id",
+    "trace_id",
+    "tenant_id",
+    "project_id",
+    "worker",
+    "scope",
+    "dlp_status",
+    "grounding",
+    "eval_status",
+    "retry_count",
+    "payload"
+  ],
+  "properties": {
+    "envelope_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 128,
+      "description": "Hash determinístico de (tenant_id + project_id + task_type + input_digest) para impedir replay/duplicação."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 8,
+      "description": "ID do run pai. trace_id = run_id (regra vigente M2/C5)."
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 8,
+      "description": "Deve ser igual a run_id."
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 2
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 2
+    },
+    "worker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapter",
+        "model_profile",
+        "thinking_level"
+      ],
+      "properties": {
+        "adapter": {
+          "type": "string",
+          "enum": [
+            "orkestra-native",
+            "gemini",
+            "openai",
+            "claude",
+            "muse",
+            "openbot",
+            "grokbot",
+            "custom"
+          ]
+        },
+        "model_profile": {
+          "type": "string",
+          "enum": [
+            "helium",
+            "titanium",
+            "fallback-light",
+            "fallback-reasoning",
+            "cross-family-eval"
+          ],
+          "description": "Binding recomendado dos perfis abstratos: fast-light/balanced-workhorse -> helium; security-adversarial/deep-reasoning xhigh -> titanium (só com acesso aprovado; sem acesso, security-adversarial abstrato + HITL)."
+        },
+        "thinking_level": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_type",
+        "risk_tier",
+        "allowed_tools"
+      ],
+      "properties": {
+        "task_type": {
+          "type": "string",
+          "enum": [
+            "intake_triage",
+            "user_stories",
+            "bdd_gherkin",
+            "evals_mocks",
+            "code_diff",
+            "security_review"
+          ]
+        },
+        "risk_tier": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "allowed_tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "dlp_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sanitized",
+        "has_pii",
+        "has_secrets",
+        "redactions"
+      ],
+      "properties": {
+        "sanitized": {
+          "type": "boolean"
+        },
+        "has_pii": {
+          "type": "boolean"
+        },
+        "has_secrets": {
+          "type": "boolean",
+          "description": "Se true: eval_status deve ser blocked, sem retry, com escalonamento HITL obrigatório."
+        },
+        "redactions": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "grounding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "closed_world_only",
+        "context_snapshot_id",
+        "evidence_refs"
+      ],
+      "properties": {
+        "closed_world_only": {
+          "type": "boolean"
+        },
+        "context_snapshot_id": {
+          "type": "string",
+          "minLength": 4
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Caminhos ou IDs de artefatos em _AI_CONTEXT/ que sustentam as afirmações. Obrigatório ao menos 1 item quando closed_world_only=true."
+        }
+      }
+    },
+    "eval_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "pass",
+        "retry_required",
+        "escalated_titanium",
+        "escalated_hitl",
+        "blocked"
+      ]
+    },
+    "retry_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "error_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "SCHEMA_INVALID",
+          "GROUNDING_MISSING",
+          "CONFLICT_CROSS_ARTIFACT",
+          "PROMPT_INJECTION_DETECTED",
+          "DLP_SECRET_LEAK",
+          "SECURITY_RISK_HIGH",
+          "TOKEN_TIMEOUT",
+          "PROVIDER_ERROR"
+        ]
+      }
+    },
+    "payload": {
+      "type": "object",
+      "description": "Conteúdo específico da task (User Stories, Gherkin, Evals ou Diff) validado por sub-schema."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "grounding": {
+            "properties": {
+              "closed_world_only": {
+                "const": true
+              }
+            },
+            "required": [
+              "closed_world_only"
+            ]
+          }
+        },
+        "required": [
+          "grounding"
+        ]
+      },
+      "then": {
+        "properties": {
+          "grounding": {
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "evidence_refs"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dlp_status": {
+            "properties": {
+              "has_secrets": {
+                "const": true
+              }
+            },
+            "required": [
+              "has_secrets"
+            ]
+          }
+        },
+        "required": [
+          "dlp_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "eval_status": {
+            "const": "blocked"
+          }
+        }
+      }
+    }
+  ]
+}

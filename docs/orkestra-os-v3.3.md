@@ -1,13 +1,15 @@
-# Orkestra OS — Documentação Completa v3.3.2
+# Orkestra OS — Documentação Completa v3.3.3
 
-**Versão:** v3.3.2 (evolução minor compatível sobre v3.3.1, 16/dez/2026)
-**Data:** 03/dez/2026 (v3.3) · **Atualização:** 16/dez/2026 (Adendo Normativo §4.13)
+**Versão:** v3.3.3 (patch compatível sobre v3.3.2, 18/dez/2026)
+**Data:** 03/dez/2026 (v3.3) · **Atualização:** 18/dez/2026 (patch §4.16; adendos anteriores §4.13 e §4.15, 16/dez/2026)
 Orkestra OS é propriedade de eklesy.co
 
 **Autor:** Daniel Candido | Sr. Product Manager | AI Strategy
 **Princípio orientador:** o Orkestra é uma esteira agêntica **agnóstica**. Pode e deve ser configurada **manualmente via chat em qualquer IA** (ChatGPT, Claude, Gemini, Copilot, DeepSeek, Perplexity) **ou via integrações** (MCP, LangGraph, n8n, Kafka, Antigravity, Slack/Teams bots). O núcleo — roteador, skills, regras e evals — é o mesmo nos dois modos. O que muda é só a camada de execução.
 
-**Status:** v3.3.2 é a versão vigente deste documento (specs da v3.3 finalizadas em 03/dez/2026; adendos minor compatíveis de 16/dez/2026 nos Doc 4, §4.13 e §4.15). Este arquivo é a fonte focal única. A v3.3.1, a v3.3, a v3.2.1-final, a v3.2, a v3.1 no Drive e a v3.0 continuam como fonte histórica; em conflito, vale este documento.
+**Status:** v3.3.3 é a versão vigente deste documento (specs da v3.3 finalizadas em 03/dez/2026; adendos minor compatíveis de 16/dez/2026 nos Doc 4, §4.13 e §4.15; patch de 18/dez/2026 no Doc 4, §4.16). Este arquivo é a fonte focal única. A v3.3.1, a v3.3, a v3.2.1-final, a v3.2, a v3.1 no Drive e a v3.0 continuam como fonte histórica; em conflito, vale este documento.
+
+**Atualização v3.3.2 → v3.3.3 — 18/dez/2026:** binding recomendado Helium/Titanium dos perfis abstratos no gateway do tenant (Titanium só com acesso aprovado; sem acesso, `security-adversarial` abstrato + HITL), contrato de envelope de subagente `1.0.0` complementar aos envelopes do Orkestra Bot e política do Self-Eval Gate com *partial retry*, *fallback* cruzado e escalonamento, no Doc 4, §4.16, com pacote consolidado em `docs/v3.3.3-patch.md`, `schemas/subagent-envelope.schema.json` e `adapters/subagent_envelope.py`. Patch compatível, zero breaking change: catálogo de 13 skills e 42 micro-frameworks mantido, nenhum agente novo, abstração agnóstica preservada (D3).
 
 **Atualização v3.3.1 → v3.3.2 — 16/dez/2026:** inclusão do Padrão de HU como contrato (Mod. 1 padrão e Mod. 2 hardened, Trio de Produto, critérios de produto em tópicos sem tabelas, BDD executável e mensagens catalogadas) no Doc 4, §4.15, com prompt manual do Trio no Doc 2, §2.8. Minor compatível, zero breaking change: catálogo de 13 skills e 42 micro-frameworks mantido, nenhum agente novo.
 
@@ -928,9 +930,19 @@ Checagem determinística, antes de qualquer revisão semântica. Qualquer item r
 - INVEST conferido; HU que toca auth/RBAC/PII/pagamento/API externa marcada para o Security Gate (§4.13).
 - Anexos do Mod. 2 com link e versão.
 
+## 4.16 Roteamento Helium/Titanium, envelope de subagente e Self-Eval Gate (v3.3.3)
+
+Patch compatível sobre a v3.3.2. O pacote consolidado, com matriz completa, schema, adapter e exemplos validados, vive em `docs/v3.3.3-patch.md` neste repositório, com `schemas/subagent-envelope.schema.json` e `adapters/subagent_envelope.py` como arquivos canônicos do contrato.
+
+- **Binding recomendado, abstração preservada (D3):** Gemini Helium é o binding recomendado dos perfis abstratos `fast-light` e `balanced-workhorse` (worker padrão de alto volume e baixa latência: `low`/`medium` na borda, `medium`/`high` em decomposição SDD/BDD e coding, `xhigh` apenas sob demanda, nunca ativo por padrão). Gemini Titanium é o binding recomendado de `security-adversarial` e de `deep-reasoning` em `xhigh` (`high`/`xhigh`) para cibersegurança, risco elevado/LGPD e escalonamentos críticos. Os perfis abstratos continuam sendo a norma; o binding vive no gateway do tenant (`orkestra.gateway.yaml`), sem acoplamento a orquestrador específico.
+- **Titanium com acesso restrito:** o escalonamento para Titanium só acontece com acesso aprovado (programa de parceiros). Sem acesso, vale o perfil abstrato `security-adversarial` com o fallback determinístico do §4.13 e **HITL obrigatório** para liberação. Nenhuma etapa rotineira depende de Titanium.
+- **Envelope de subagente `1.0.0`:** contrato de nível subagente, complementar aos envelopes canônicos do Orkestra Bot (§4) — não os substitui. Campos: `idempotency_key`, `run_id`, `trace_id` (**`trace_id = run_id`**, run pai), `tenant_id`, `project_id`, `worker`, `scope`, `dlp_status`, `grounding` (`closed_world_only`, `context_snapshot_id`, `evidence_refs`), `eval_status`, `retry_count` (máx. 2), `error_codes` e `payload`. Grounding estrito é regra do contrato: `closed_world_only=true` exige `context_snapshot_id` e ao menos um `evidence_refs`, independentemente de *knowledge cutoff* de modelo. `dlp_status.has_secrets=true` ⇒ `eval_status: "blocked"`, sem retry, com HITL obrigatório.
+- **Self-Eval Gate:** *fan-out*/*fan-in* com *partial retry* (máx. 2 tentativas por subagente, reaproveitando artefatos aprovados) para `SCHEMA_INVALID`, `GROUNDING_MISSING`, `CONFLICT_CROSS_ARTIFACT` e `TOKEN_TIMEOUT`/`PROVIDER_ERROR`, com *fallback* cruzado entre famílias de modelos na segunda tentativa. `PROMPT_INJECTION_DETECTED`, `DLP_SECRET_LEAK`, `SECURITY_RISK_HIGH` e `risk_tier` em `high`/`critical` ignoram o retry leve e escalonam para Titanium (com acesso aprovado; sem acesso, `security-adversarial` abstrato) e/ou HITL, conforme a tabela do patch.
+- **O que não mudou:** catálogo congelado em 13 skills e 42 micro-frameworks, nenhum agente novo, schemas v3.3 preservados, teto `max_budget_usd` padrão de US$ 0,50/run, nenhum número medido novo. O Orkestra Bot registra o mesmo adendo em §11.5 (linha C18), sem duplicar o contrato.
+
 ---
 
-**Fim da Documentação Completa Orkestra OS v3.3.2 — 03/dez/2026 (v3.3), adendos de 16/dez/2026.**
+**Fim da Documentação Completa Orkestra OS v3.3.3 — 03/dez/2026 (v3.3), adendos de 16/dez/2026, patch de 18/dez/2026.**
 
 Orkestra OS é propriedade de eklesy.co
 
