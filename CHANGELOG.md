@@ -4,6 +4,10 @@ Orkestra OS é propriedade de eklesy.co
 
 Daniel Candido | Sr. Product Manager | AI Strategy
 
+## 2026-12-21 — Higiene de exemplos e abertura (sem mudança normativa)
+
+Repositório segue público e aberto (MIT), como estudo e estruturação do processo AI-SDLC. Templates e exemplos passam a usar valores sintéticos (`tenant-example`/`project-demo`, snapshot e caminhos fictícios), casos do Golden Dataset descritos como exemplos sintéticos, `.gitignore` e pasta `examples/` adicionados. Versão inalterada: v3.3.3, catálogo e schemas intactos.
+
 ## [3.3.3] - 2026-12-18
 
 ### Added

@@ -1,0 +1,46 @@
+{
+  "envelope_version": "1.0.0",
+  "idempotency_key": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+  "run_id": "run-example-0001",
+  "trace_id": "run-example-0001",
+  "tenant_id": "tenant-example",
+  "project_id": "project-demo",
+  "worker": {
+    "adapter": "gemini",
+    "model_profile": "helium",
+    "thinking_level": "medium"
+  },
+  "scope": {
+    "task_type": "bdd_gherkin",
+    "risk_tier": "medium",
+    "allowed_tools": []
+  },
+  "dlp_status": {
+    "sanitized": true,
+    "has_pii": false,
+    "has_secrets": false,
+    "redactions": 0
+  },
+  "grounding": {
+    "closed_world_only": true,
+    "context_snapshot_id": "ctx-example-0001",
+    "evidence_refs": [
+      "_AI_CONTEXT/tenants/tenant-example/projects/project-demo/ARCHITECTURE_CORE.md"
+    ]
+  },
+  "eval_status": "pass",
+  "retry_count": 0,
+  "error_codes": [],
+  "payload": {
+    "subagent": "B",
+    "feature": "Padrão de HU Mod. 2",
+    "scenarios": [
+      {
+        "name": "HU válida entra em execução",
+        "given": "uma HU Mod. 2 com IDs HU/RN/CP/CA/MSG completos",
+        "when": "o lint de Definition of Ready roda",
+        "then": "a HU é aprovada para execução"
+      }
+    ]
+  }
+}

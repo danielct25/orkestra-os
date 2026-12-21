@@ -1,0 +1,28 @@
+# Template sanitizado de referência — preencher por tenant/deploy. Configs reais vivem fora deste repo.
+# orkestra.gateway.yaml — por tenant (exemplo de estrutura, preencher por deploy)
+tenant_id: tenant-example
+project_id: project-demo
+router:
+  temperature: 0.15
+  structured_output: true
+  max_budget_usd_per_run: 0.50   # D1 — padrão; sobrescrevível por projeto
+  max_retries: 2
+  confidence_threshold_calibrated: 0.75   # M1 — valor inicial; recalibrar conforme Doc 4, §4.3
+  router_confidence_calibrated: false     # M1 — false até a primeira calibração com 20 casos
+  tool_allowlist_version: "1.0.0"         # M3 — deve bater com orkestra.tools.yaml
+  memory_compaction_version: "1.0.0"      # M4 — versão do compactador vigente
+  fase2_trigger_runs_per_day: "<X — parâmetro por tenant, ver Doc 4, §4.11>"  # M2/Fase 2 — não fixar número no núcleo
+profiles:
+  fast-light:
+    reasoning_effort: low
+    model: "<modelo rápido do gateway ativo — verificar disponibilidade>"
+  balanced-workhorse:
+    reasoning_effort: medium
+    model: "<modelo equilibrado do gateway ativo — verificar disponibilidade>"
+  deep-reasoning:
+    reasoning_effort: high
+    model: "<modelo de raciocínio profundo do gateway ativo — verificar disponibilidade>"
+  deep-reasoning-xhigh:
+    reasoning_effort: xhigh
+    model: "<modelo de raciocínio máximo do gateway ativo — verificar disponibilidade>"
+    allowed_only_for: [ai-governance-finops-scale, apf-contract-scope-estimator, ai-feature-spec-architect]

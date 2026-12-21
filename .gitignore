@@ -1,0 +1,14 @@
+# Camada operacional privada — nunca neste repositório
+_AI_CONTEXT/
+archive/
+*.local.yaml
+*.local.yml
+
+# Segredos e ambiente
+.env
+.env.*
+
+# Caches e sistema
+__pycache__/
+*.pyc
+.DS_Store

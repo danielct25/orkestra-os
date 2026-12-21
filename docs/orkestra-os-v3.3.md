@@ -179,7 +179,7 @@ Vereditos: `APPROVED`, `APPROVED_WITH_CAVEATS`, `VETOED`. Decisão humana no HIT
 
 ## 1.8 Sincronização de contexto
 
-Bootstrap: ler `INDEX.md`, `ARCHITECTURE_CORE.md` e `ACTIVE_SNAPSHOT.md` do projeto alvo; validar conflitos do Drive e comparar Última atualização + Origem (Antigravity vs. Gemini). Handoff (`/sync` / "atualizar contexto"): copiar `ACTIVE_SNAPSHOT.md` para `archive/YYYYMMDD_HHMM_SNAPSHOT.md` (máx. 10), sobrescrever o snapshot (máx. 100 linhas) e atualizar `INDEX.md`. Cada projeto mantém seu próprio `_AI_CONTEXT/` isolado por tenant e projeto.
+Bootstrap: ler `INDEX.md`, `ARCHITECTURE_CORE.md` e `ACTIVE_SNAPSHOT.md` do projeto alvo; validar conflitos de sincronização e comparar Última atualização + Origem (ferramenta que gerou o snapshot). Handoff (`/sync` / "atualizar contexto"): copiar `ACTIVE_SNAPSHOT.md` para `archive/YYYYMMDD_HHMM_SNAPSHOT.md` (máx. 10), sobrescrever o snapshot (máx. 100 linhas) e atualizar `INDEX.md`. Cada projeto mantém seu próprio `_AI_CONTEXT/` isolado por tenant e projeto.
 
 Na v3.3, o handoff continua com o mesmo formato de arquivo, mas o conteúdo do snapshot passa a ser gerado por compactação automática (Doc 1, §1.12 e Doc 4, §4.7), e o conflito passa a ser resolvido por versionamento (Doc 1, §1.12). O índice por `run_id` sobrevive ao snapshot e é a fonte para reconstruir o que foi compactado.
 
@@ -467,7 +467,7 @@ Template (estrutura, preencher por tenant; não é catálogo canônico):
 
 ```yaml
 # orkestra.tools.yaml — por tenant (exemplo de estrutura, preencher por deploy)
-tenant_id: eklesy
+tenant_id: tenant-example
 tool_allowlist_version: "1.0.0"
 mcp_servers_allowlist:
   - "vault"
@@ -509,8 +509,8 @@ O mapeamento perfil → modelo real **não** vive no núcleo. Vive num arquivo d
 
 ```yaml
 # orkestra.gateway.yaml — por tenant (exemplo de estrutura, preencher por deploy)
-tenant_id: eklesy
-project_id: orkestra-os
+tenant_id: tenant-example
+project_id: project-demo
 router:
   temperature: 0.15
   structured_output: true
@@ -677,7 +677,7 @@ Campos opcionais de padronização (08/dez/2026 — não mudam os campos obrigat
 
 **Construção:** gd-001 a gd-020 são os 20 primeiros usos aprovados (núcleo herdado da v3.2). gd-021 a gd-050 são 30 novos casos da v3.3. Dos 30 novos, ao menos 6 devem ser casos negativos ou de fronteira: demanda rejeitada (`REJECT_AND_REWORK` ou `KILL_INITIATIVE`), veredito `none` esperado, ou confusão conhecida entre skills parecidas (Doc 4, §4.3). Cada uso registra: demanda, veredito do roteador, artefato executado, decisão do decisor nominal (`APPROVE_AND_ADVANCE` / `REJECT_AND_REWORK` / `KILL_INITIATIVE`) e notas. Itens rejeitados entram como casos negativos, com o motivo do veto. Até chegar a 50 itens, a camada 3 fica **em construção** — as camadas 1 e 2 já operam. Aos 20 itens, roda-se a primeira regressão parcial só do roteador; aos 50, roda-se a primeira regressão completa e o resultado vai para o Decision Log.
 
-**Primeiros casos reais como candidatos ao Golden:** nós executados em projetos reais — por exemplo `north.product_vision`, `probe.personas` (como hipótese), `probe.interview_guide` e `probe.opportunity_tree` (como hipótese) — são candidatos a gd-001 em diante, mas só entram no Golden depois de aprovação do decisor nominal e, para `probe.synthesis`, depois do material das entrevistas. Não inventar resultado de entrevista para completar o dataset.
+**Exemplos sintéticos de candidatos ao Golden:** nós típicos de discovery — por exemplo `north.product_vision`, `probe.personas` (como hipótese), `probe.interview_guide` e `probe.opportunity_tree` (como hipótese) — ilustram o formato de entrada no Golden Dataset. Casos reais só entram após aprovação do decisor nominal e com dados anonimizados; resultado de entrevista nunca é inventado para completar o dataset.
 
 ## 4.5 Traço observável — OpenTelemetry e spans
 
@@ -802,7 +802,7 @@ O roadmap é por gatilho e critério de saída, não por data. Nenhuma fase come
 | **Fase 0 — Manual (atual, já opera)** | Uso via chat em qualquer IA, com prompt v3.3, traço mínimo e snapshot por compactação | Já atingido: v3.3 opera em chat | Golden com 20 casos e primeira calibração do roteador (Doc 4, §4.3) |
 | **Fase 1 — Execução durável** | LangGraph + Redis + PostgreSQL, sem Kafka obrigatório; traço OpenTelemetry, Tool Registry, compactação e evals ligados | Primeiro deploy integrado aprovado por decisão nominal | Smoke test por trilha com traço completo (Doc 3, §3.8) e Golden com 50 casos |
 | **Fase 2 — Event-driven em escala** | Kafka com os 7 tópicos canônicos (Doc 3, §3.5), múltiplos consumidores por tópico | Volume ou múltiplos consumidores justificarem: `runs_per_day > X` (parâmetro por tenant em `orkestra.gateway.yaml`, `fase2_trigger_runs_per_day`) ou mais de 1 consumidor por tópico. `X` não é fixado neste documento; é definido por tenant, com decisão nominal. | Todos os tópicos com consumidor validado e spans sem perda de campo obrigatório |
-| **Fase 3 — Multi-tenant SaaS + A2A** | Adaptador Agent2Agent (A2A) ao lado do MCP, RBAC por tenant, isolamento reforçado (Tool Registry, traço e memória escopados por tenant) | Primeiro tenant externo ao `eklesy` ou primeiro agente externo a interoperar | RBAC validado por tenant, isolamento testado, adaptador A2A com smoke test |
+| **Fase 3 — Multi-tenant SaaS + A2A** | Adaptador Agent2Agent (A2A) ao lado do MCP, RBAC por tenant, isolamento reforçado (Tool Registry, traço e memória escopados por tenant) | Primeiro tenant externo ao tenant de referência ou primeiro agente externo a interoperar | RBAC validado por tenant, isolamento testado, adaptador A2A com smoke test |
 
 **O que é v3.3 (normativo, neste documento):** M1 a M5, regras 13 a 17, schema v3.3, Golden 50, traço, Tool Registry, compactação, prune. Tudo nesta seção marcado como Fase 0, 1 ou 2 acima já tem norma; Fase 3 tem norma de arquitetura, mas não de deploy.
 

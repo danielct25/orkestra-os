@@ -1,0 +1,18 @@
+# Template sanitizado de referência — preencher por tenant/deploy. Configs reais vivem fora deste repo.
+# orkestra.tools.yaml — por tenant (exemplo de estrutura, preencher por deploy)
+tenant_id: tenant-example
+tool_allowlist_version: "1.0.0"
+mcp_servers_allowlist:
+  - "vault"
+  - "<server MCP autorizado pelo tenant — verificar>"
+tools:
+  - tool_id: vault_read
+    allowed_skills: [pm-expert-42-skills, b2b-saas-discovery-gtm, ai-feature-spec-architect]
+    mcp_server: vault
+    input_schema: { type: object, required: [uri], properties: { uri: { type: string } } }
+    output_schema: { type: object, required: [content], properties: { content: { type: string } } }
+    timeout_seconds: 10
+    idempotency_key: run_id + tool_id + attempt_number
+    egress_allowlist: []
+    pii_class: internal
+    version: "1.0.0"

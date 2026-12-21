@@ -10,11 +10,14 @@ O Orkestra OS é uma esteira agêntica agnóstica para Product Management e SDLC
 
 Pode ser configurado manualmente via chat em qualquer IA ou via integrações (MCP, LangGraph, n8n, Kafka, bots).
 
+Este repositório é aberto (MIT) como estudo e estruturação do Orkestra OS: o objetivo é tornar o processo de AI-SDLC — esteira agêntica com roteamento, gates, HITL, evals e FinOps — mais conhecido, discutível e reutilizável. Configurações reais de tenant/produção vivem fora do repo; aqui ficam arquitetura, contratos e exemplos sintéticos. A conformidade é por desenho: DLP, trilha de auditoria e supervisão humana, considerando a LGPD e, conceitualmente, o marco brasileiro de IA em tramitação (PL 2.338/2023).
+
 ## Documentação
 
 - [Documentação Completa v3.3.3](docs/orkestra-os-v3.3.md)
 - [Patch v3.3.3 — roteamento Helium/Titanium, envelope de subagente e Self-Eval Gate](docs/v3.3.3-patch.md)
 - [Changelog](CHANGELOG.md)
+- [Exemplos sintéticos](examples/README.md) — templates de gateway/Tool Registry e envelope de subagente
 
 A documentação inclui:
 
